@@ -40,7 +40,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #99d7ff; outline-offs
 .hero-inner { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); gap: clamp(18px,2.5vw,40px); align-items: center; min-height: clamp(580px,47vw,705px); padding-block: clamp(46px,4vw,70px); position: relative }
 .hero-intro { container-type: inline-size }
 .hero-copy { position: relative; z-index: 1 }
-.hero-label,.eyebrow { text-transform: uppercase; font-size: .96rem; letter-spacing: .16em; font-weight: 730; color: #248eea }
+.hero-label,.eyebrow { text-transform: uppercase; font-size: 1.2rem; letter-spacing: .16em; font-weight: 730; color: #248eea }
 .hero-label { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border: 1px solid #6c9de244; border-radius: 999px; background: #16315952; color: #b5d6ff; line-height: 1.1 }
 .hero-label .ico { width: 13px; height: 16px }
 h1,h2,h3,p { margin: 0 }
