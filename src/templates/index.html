@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:locale" content="$locale">
+  <meta property="og:image" content="${siteBase}assets/art/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  $canonical
+  <link rel="icon" href="assets/brand/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">$skip</a>
+<header class="topbar">
+  <div class="wrap navbar">
+    <a class="brand" href="#start">$brandIcon <span>Movie Manager</span></a>
+    <nav id="nav" aria-label="$mainNav">$nav</nav>
+    <div class="nav-actions"><a class="nav-download" href="$store">$downloadIcon $downloadButton</a>
+    <button class="menu-button" type="button" aria-controls="nav" aria-expanded="false" aria-label="$menu">$menuIcon</button></div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="start" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="hero-intro">
+          <h1 id="hero-title">$headline</h1>
+        </div>
+        <div class="hero-details">
+          <p class="lead">$description</p>
+          <div class="hero-actions">$storeBadge </div>
+          <p class="free">$free</p>
+        </div>
+      </div>
+      <div class="hero-art"><div class="hero-rig">$heroDevices</div></div>
+    </div>
+  </section>
+  <div class="wrap chapters">
+    <section id="entdecken" class="chapter discover">
+      <div class="copy">$discoverCopy $discoverControls</div>
+      <div class="stage stage-discover" id="discover-stage">$discoverImage</div>
+    </section>
+    <section id="streaming" class="chapter channels">
+      <div class="copy">$channelCopy</div>
+      <div class="stage stage-channels">$channelImage</div>
+    </section>
+  </div>
+  <section id="mediathek" class="wide-chapter"><div class="wrap">
+    <div class="wide-head">$libraryCopy</div>
+    <div class="library-stage stage" id="library-stage">$libraryImage $libraryPhone</div>
+  </div></section>
+  <div class="wrap">
+    <section id="listen" class="chapter lists">
+      <div class="copy">$listCopy</div><div class="stage list-stage">$listImages</div>
+    </section>
+  </div>
+  <section id="funktionen" class="features"><div class="wrap">
+    $featureHead
+    <div class="feature-grid">$features</div>
+  </div></section>
+  <section class="look wrap" aria-labelledby="look-title">
+    <div class="copy"><h2 id="look-title">$lookTitle</h2><p>$lookBody</p></div>
+    <div class="look-pair">$lookImages</div>
+  </section>
+  <section class="devices"><div class="wrap device-layout">
+    <div class="copy">$deviceCopy $deviceControls</div><div class="device-stage stage" id="device-stage">$deviceImage</div>
+  </div></section>
+  $press
+  <section class="closing"><div class="wrap closing-inner"><div class="copy"><h2>$closingTitle</h2><p>$closingBody</p><div class="closing-actions">$storeBadge<span>$free</span></div></div><div class="closing-art">$closingPhone</div></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-top"><a class="brand" href="#start">$brandIcon Movie Manager</a><nav aria-label="Footer">$footerLinks</nav></div>
+<p>$credit <a href="https://www.themoviedb.org/">TMDB</a>. $providers <a href="https://www.justwatch.com/">JustWatch</a>. $rights<br><span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></p></div></footer>
+</body></html>

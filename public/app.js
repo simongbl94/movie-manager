@@ -1,0 +1,78 @@
+document.documentElement.classList.add("js");
+
+const header = document.querySelector(".topbar");
+const nav = document.querySelector("#nav");
+const menu = document.querySelector(".menu-button");
+
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("open", open);
+}
+
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+nav.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener("click", event => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+window.matchMedia("(min-width: 761px)").addEventListener("change", () => setMenu(false));
+
+function setDeviceImage(frame, view) {
+  const image = frame.querySelector("img");
+  frame.dataset.shape = view.shape;
+  for (const field of ["width", "height", "alt", "sizes", "srcset", "src"]) {
+    image.setAttribute(field, view[field]);
+  }
+}
+
+for (const group of document.querySelectorAll(".switches")) {
+  group.addEventListener("click", event => {
+    const button = event.target.closest("button[data-view]");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    const stage = document.getElementById(button.getAttribute("aria-controls"));
+    const frame = stage.querySelector(".switch-image");
+    const view = JSON.parse(button.dataset.view);
+    setDeviceImage(frame, view);
+    for (const other of group.querySelectorAll("button")) {
+      other.setAttribute("aria-pressed", String(other === button));
+    }
+    frame.classList.remove("changed");
+    requestAnimationFrame(() => frame.classList.add("changed"));
+  });
+}
+
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const rig = document.querySelector(".hero-rig");
+let pending = false;
+function updateScroll() {
+  pending = false;
+  header.classList.toggle("scrolled", window.scrollY > 8);
+  if (!motion.matches && window.scrollY < 1000) {
+    rig.style.setProperty("--drift", Math.min(14,window.scrollY * .045) + "px");
+  }
+}
+window.addEventListener("scroll", () => {
+  if (!pending) {
+    pending = true;
+    requestAnimationFrame(updateScroll);
+  }
+}, {passive:true});
+updateScroll();
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        if (!motion.matches) entry.target.classList.add("arriving");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, {threshold:.12});
+  document.querySelectorAll(".chapter .copy,.wide-head,.feature-grid article,.devices .copy")
+    .forEach(element => observer.observe(element));
+}
