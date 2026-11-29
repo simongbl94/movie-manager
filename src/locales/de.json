@@ -10,7 +10,7 @@
   "mainNav":"Hauptnavigation",
   "storeLabel":"Movie Manager im App Store laden",
   "discover": {"label":"Entdecken","title":"Entdecke dein nächstes Highlight.","body":"Was zeigen deine Kanäle gerade? Was kommt demnächst ins Kino? Stöbere durch aktuelle Trends, beliebte Filme und neue Serien oder durchsuche den Katalog deines Lieblingskanals.","choices":[["iphone-trending","Im Trend"],["iphone-streaming","Kanäle"],["iphone-next-cinema","Demnächst im Kino"]]},
-  "channels":{"label":"Kanäle","title":"Sieh sofort, wo es läuft","body":"Öffne einen Film oder eine Serie und sieh direkt, bei welchen Kanälen du den Titel im Abo sehen, ausleihen oder kaufen kannst.","image":"iphone-where-to-watch"},
+  "channels":{"label":"Kanäle","title":"Sieh sofort, wo dein Film läuft.","body":"Öffne einen Film oder eine Serie und sieh direkt, bei welchen Kanälen du den Titel im Abo sehen, ausleihen oder kaufen kannst.","image":"iphone-where-to-watch"},
   "library":{"label":"Mediathek","title":"Deine Sammlung. Dein Überblick.","body":"Verwalte deine DVDs, Blu-rays, digitalen Käufe und vieles mehr an einem zentralen Ort und behalte mit der Statistik immer den Überblick.","ipad":"ipad-library","iphone":"iphone-statistics"},
   "lists":{"label":"Listen","title":"Deine Filme. Deine Listen.","body":"Sammle Ideen für den nächsten Filmabend, halte deine Weihnachtsklassiker fest oder plane, welche Serie du als Nächstes anfängst. Jede Liste gehört dir."},
   "features":{"label":"Funktionen","title":"Noch mehr Möglichkeiten.","items":[
