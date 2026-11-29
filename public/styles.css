@@ -126,12 +126,12 @@ h2 { font-size: clamp(2.25rem,4.3vw,4.4rem); line-height: 1.04; letter-spacing: 
 .device-stage .device[data-shape="phone"] {
   width: calc(100% * 860 / 1200 * 660 / 1359);
 }
-.closing { background: var(--bg); overflow: hidden }
-.closing-inner { display:grid; grid-template-columns: 1.25fr .75fr; align-items:center; padding-block: var(--section); gap:4vw }
+.closing { background: var(--bg); overflow: hidden; text-align: center }
+.closing-inner { display: flex; flex-direction: column; align-items: center; padding-block: var(--section) }
+.closing .copy > p { margin-inline: auto }
 .closing-icon { margin-bottom: 18px; border-radius: 22% }
-.closing-actions { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 26px; color: var(--muted); font-size:.85rem }
-.closing-art { display:grid; place-items:center }
-.end-phone { width:min(60%,215px) }
+.closing-actions { flex-direction: column; align-items: center; gap: 8px; margin-top: 26px; color: var(--muted); font-size:.85rem }
+
 footer { background:var(--bg); padding-block: 30px 36px; border-top:1px solid var(--line) }
 .footer-top,footer nav { display:flex; align-items:center; flex-wrap:wrap; gap:20px }
 .footer-top { justify-content:space-between; padding-bottom:20px; border-bottom:1px solid var(--line) }
@@ -189,8 +189,6 @@ footer p a { color:#c4cee0; text-decoration:underline; text-underline-offset:2px
   .channels .copy { order:0 }
   .stage-discover .device,.stage-channels .device { width:min(53%,200px) }
   .list-stage { max-height:490px; width:min(100%,500px); justify-self:center }
-  .closing-inner { grid-template-columns:1fr .45fr; gap:12px }
-  .end-phone { width:100% }
   .footer-top { align-items:flex-start; flex-direction:column }
   footer nav { gap:4px 18px }
 }
@@ -202,9 +200,6 @@ footer p a { color:#c4cee0; text-decoration:underline; text-underline-offset:2px
 
 
   .hero-actions { gap:14px }
-  .closing-inner { grid-template-columns:1fr }
-  .closing-art { margin-top:18px }
-  .closing-art .device { width:min(55%,190px) }
   .feature-grid { grid-template-columns:1fr; grid-auto-rows:auto }
   .library-stage { padding:20px 4px; min-height:190px }
   .library-stage .library-tablet { width:80% }
