@@ -41,17 +41,3 @@ Die fertigen Gerätebilder liegen in `public/assets/screens/`. Die Einträge unt
 **Presse aktivieren.** Unter `press` sind Einträge für ifun und appgefahren vorbereitet. Trage pro Artikel die tatsächliche Überschrift unter `headline` und die Adresse unter `url` ein. Optional kannst du unter `logo` den relativen Pfad zu einem freigegebenen Logo ergänzen. Nach dem Erzeugen der Seite erscheinen vollständige Einträge oberhalb des Downloadbereichs.
 
 **Weitere Sprachen vorbereiten.** Kopiere `src/locales/de.json` beispielsweise nach `en-GB.json`, `fr.json`, `it.json`, `es.json`, `pt-PT.json` oder `uk.json`. Übersetze die Texte und Bildbeschreibungen, behalte Schlüssel und Bildnamen bei und ändere das Feld `lang`. Mit `python3 scripts/build.py --locale en-GB` erzeugst du die englische Variante als `public/index.html`. Der Build erzeugt jeweils eine Sprachversion. Für parallele Sprachverzeichnisse kannst du die Ausgaben getrennt veröffentlichen. Für fremdsprachige Veröffentlichungen auch das deutsche Store-Badge und das Social-Media-Bild in der jeweiligen Ausgabe lokalisieren. Mit dem Standardbefehl erzeugst du wieder die deutsche Seite.
-
-## Vorschau und Veröffentlichung
-
-Für eine lokale Vorschau über HTTP kannst du im Projektordner diesen Befehl ausführen und die angezeigte Adresse im Browser öffnen. Mit Strg+C beendest du den Server.
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory public
-```
-
-Zum Veröffentlichen lade den **Inhalt von `public/`** auf ein statisches Hosting hoch. Bei Cloudflare Pages kannst du dafür ein Projekt mit direktem Datei-Upload anlegen und den Ordner hochladen. Für eine Git-basierte Bereitstellung bei Cloudflare Pages oder Vercel nutze `public` als Ausgabeverzeichnis. Die fertige HTML-Datei ist bereits enthalten. Bei GitHub Pages kannst du den Inhalt von `public/` im Stamm eines Veröffentlichungsbranches bereitstellen und diesen in den Pages-Einstellungen auswählen.
-
-Trage deine endgültige Webadresse einschließlich eines möglichen Unterpfads unter `websiteUrl` ein und erzeuge die Startseite erneut. Dadurch erhalten Suchmaschinen und soziale Netzwerke die vollständigen URLs für die kanonische Seite und das Vorschaubild. Bis dahin nutzt die Vorschau relative Asset-Pfade.
-
-Das Impressum übernimmt die veröffentlichten Angaben deiner Canva-Seite. Die lokale Datenschutzseite enthält die bestehende Datenschutzerklärung für die App (Stand Juli 2026). Ergänze für die veröffentlichte Website die Datenschutzinformationen zum tatsächlich gewählten Hosting. Support und Kontakt öffnen eine E-Mail an die im Impressum genannte Adresse.
