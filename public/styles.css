@@ -128,7 +128,7 @@ h2 { font-size: clamp(2.25rem,4.3vw,4.4rem); line-height: 1.04; letter-spacing: 
 }
 .closing { background: var(--bg); overflow: hidden; text-align: center }
 .closing-inner { display: flex; flex-direction: column; align-items: center; padding-block: var(--section) }
-.closing .copy h2 { max-width: 20ch; margin-inline: auto }
+.closing .copy h2 { max-width: 24ch; margin-inline: auto }
 .closing .copy > p { margin-inline: auto }
 .closing-icon { margin-bottom: 18px; border-radius: 22% }
 .closing-actions { flex-direction: column; align-items: center; gap: 8px; margin-top: 26px; color: var(--muted); font-size:.85rem }
