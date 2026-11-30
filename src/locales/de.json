@@ -26,7 +26,7 @@
   ]},
   "devices":{"label":"Geräte","title":"Dein Entertainment. Auf jedem deiner Geräte.","body":"Unterwegs auf dem iPhone stöbern, zu Hause am iPad die Mediathek pflegen. Mit aktivierter iCloud-Synchronisation reisen deine Listen mit.","choices":[["ipad-movie-detail","iPad"],["iphone-duo-movie-detail","iPhone Duo"],["iphone-movie-detail","iPhone"]]},
   "look":{"title":"Hell oder dunkel?","body":"Du entscheidest, wie dein Filmabend aussieht.","images":["iphone-light-mode","iphone-dark-mode"]},
-  "download":{"image":"iphone-ready-next-hightlight","title":"Bereit für dein nächstes Filmhighlight?","body":"Entdecke Movie Manager und bringe dein Entertainment an einem Ort zusammen."},
+  "download":{"title":"Bereit für dein nächstes Filmhighlight?","body":"Entdecke Movie Manager und bringe dein Entertainment an einem Ort zusammen."},
   "pressTitle":"Movie Manager in der Presse",
   "press":[{"publication":"ifun","headline":"","url":"","logo":""},{"publication":"appgefahren","headline":"","url":"","logo":""}],
   "footer":{"imprint":"Impressum","privacy":"Datenschutz","support":"Support","contact":"Kontakt","store":"App Store","credit":"Filmdaten und Bilder von","providers":"Angaben zur Verfügbarkeit bei den Kanälen von","rights":"Bildrechte liegen bei den jeweiligen Rechteinhabern."},
