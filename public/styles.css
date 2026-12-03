@@ -40,7 +40,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #99d7ff; outline-offs
 .hero-inner { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); gap: clamp(18px,2.5vw,40px); align-items: center; min-height: clamp(580px,47vw,705px); padding-block: clamp(46px,4vw,70px); position: relative }
 .hero-intro { container-type: inline-size }
 .hero-copy { position: relative; z-index: 1 }
-.hero-label,.eyebrow { text-transform: uppercase; font-size: 1.2rem; letter-spacing: .16em; font-weight: 730; color: #248eea }
+.hero-label,.eyebrow { text-transform: uppercase; font-size: 1.2rem; letter-spacing: .16em; font-weight: 730; color: var(--blue) }
 .hero-label { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border: 1px solid #6c9de244; border-radius: 999px; background: #16315952; color: #b5d6ff; line-height: 1.1 }
 .hero-label .ico { width: 13px; height: 16px }
 h1,h2,h3,p { margin: 0 }
@@ -85,14 +85,13 @@ h2 { font-size: clamp(2.25rem,4.3vw,4.4rem); line-height: 1.04; letter-spacing: 
 .switches { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 24px }
 .switches button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: .88rem; color: #b9c4d4; min-height: 44px }
 .switches button:hover { border-color: #6e88b3 }
-.switches button[aria-pressed="true"] { color: #bfdbff; background-color: rgb(37 100 235 / 20%); border-color: var(--blue) }
+.switches button[aria-pressed="true"] { color: #fff; background-color: var(--blue); border-color: var(--blue) }
 .channels { grid-template-columns: 1fr 1fr }
 .channels .copy { order: 2 }
 .stage-channels .device { width: min(48%,225px) }
 .wide-chapter,.devices { background: var(--bg); border-block: 1px solid var(--line); padding-block: var(--section) }
-.wide-head { container-type: inline-size; text-align: center }
+.wide-head { text-align: center }
 .wide-head .eyebrow { justify-content: center }
-.wide-head h2 { font-size: min(5.1cqw,4.4rem) }
 .wide-head > p:not(.eyebrow) { max-width: 66ch; margin-inline: auto }
 .library-stage { margin-top: 36px; padding-block: 40px; min-height: clamp(240px,39vw,480px) }
 .library-stage .library-tablet { width: min(65%,620px); margin-left:-7% }
@@ -176,7 +175,11 @@ footer p a { color:#c4cee0; text-decoration:underline; text-underline-offset:2px
   h1 { --title-size:clamp(3rem,9.5vw,4.5rem); margin:19px 0 16px }
   h1 span:first-child { display:inline }
   h1 span:nth-child(2) { display:inline }
-  .hero .lead { font-size:1.02rem; max-width:43ch }
+  .hero .lead { font-size:1.02rem; max-width:43ch; margin-inline:auto }
+  #main,.footer-top,footer p { text-align:center }
+  .hero h1 span:last-child,.copy > p:not(.eyebrow) { margin-inline:auto }
+  .eyebrow,.hero-actions,.switches,.press > div { justify-content:center }
+  .feature-grid article { align-items:center }
   .hero-art { width:min(100%,470px); justify-self:center }
   .hero-copy { display:contents }
   .hero-intro { order:0 }
@@ -187,11 +190,13 @@ footer p a { color:#c4cee0; text-decoration:underline; text-underline-offset:2px
 
 
   .chapter,.channels,.device-layout { grid-template-columns:1fr; gap:26px }
+  .switch-panel { display:contents }
+  .switch-panel > .switches { order:1; margin-top:0 }
   .channels .copy { order:0 }
   .stage-discover .device,.stage-channels .device { width:min(53%,200px) }
   .list-stage { max-height:490px; width:min(100%,500px); justify-self:center }
-  .footer-top { align-items:flex-start; flex-direction:column }
-  footer nav { gap:4px 18px }
+  .footer-top { align-items:center; flex-direction:column }
+  footer nav { justify-content:center; gap:4px 18px }
 }
 @media(max-width:440px) {
   :root { --gutter:19px; --section:55px }

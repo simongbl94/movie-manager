@@ -46,7 +46,10 @@
   </section>
   <div class="wrap chapters">
     <section id="entdecken" class="chapter discover">
-      <div class="copy">$discoverCopy $discoverControls</div>
+      <div class="switch-panel">
+        <div class="copy">$discoverCopy</div>
+        $discoverControls
+      </div>
       <div class="stage stage-discover" id="discover-stage">$discoverImage</div>
     </section>
     <section id="streaming" class="chapter channels">
@@ -72,7 +75,11 @@
     <div class="look-pair">$lookImages</div>
   </section>
   <section class="devices"><div class="wrap device-layout">
-    <div class="copy">$deviceCopy $deviceControls</div><div class="device-stage stage" id="device-stage">$deviceImage</div>
+    <div class="switch-panel">
+      <div class="copy">$deviceCopy</div>
+      $deviceControls
+    </div>
+    <div class="device-stage stage" id="device-stage">$deviceImage</div>
   </div></section>
   $press
   <section class="closing"><div class="wrap closing-inner"><div class="copy"><h2>$closingTitle</h2><p>$closingBody</p><div class="closing-actions">$storeBadge<span>$free</span></div></div></div></section>
