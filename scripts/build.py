@@ -99,9 +99,8 @@ def render(locale):
         discoverCopy=copy(content["discover"]),
         featureHead=head(content["features"]),features="".join(features),deviceCopy=copy(content["devices"]),
         lookTitle=escape(content["look"]["title"]),lookBody=escape(content["look"]["body"]),press=press(),
-        closingIcon='<img class="closing-icon" width="70" height="70" src="assets/brand/icon-192.png" alt="">',
         closingTitle=escape(content["download"]["title"]),closingBody=escape(content["download"]["body"]),
-        closingPhone="",footerLinks="".join(link(href,f[key]) for key,href in urls),
+        footerLinks="".join(link(href,f[key]) for key,href in urls),
         credit=f["credit"],providers=f["providers"],rights=f["rights"])
     for key in ["skip","menu","mainNav","downloadButton"]:
         values[key] = escape(content[key])

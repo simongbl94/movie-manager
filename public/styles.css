@@ -129,7 +129,6 @@ h2 { font-size: clamp(2.25rem,4.3vw,4.4rem); line-height: 1.04; letter-spacing: 
 .closing-inner { display: flex; flex-direction: column; align-items: center; padding-block: var(--section) }
 .closing .copy h2 { max-width: 24ch; margin-inline: auto }
 .closing .copy > p { margin-inline: auto }
-.closing-icon { margin-bottom: 18px; border-radius: 22% }
 .closing-actions { flex-direction: column; align-items: center; gap: 8px; margin-top: 26px; color: var(--muted); font-size:.85rem }
 
 footer { background:var(--bg); padding-block: 30px 36px; border-top:1px solid var(--line) }
@@ -169,7 +168,6 @@ footer p a { color:#c4cee0; text-decoration:underline; text-underline-offset:2px
   .js .navbar nav.open { display:grid; grid-template-columns:repeat(2,1fr) }
   .navbar nav a { min-height:44px }
   .nav-download { min-height:44px; padding:8px 13px }
-  .hero { background-size:auto 100%; background-position:63% center }
   .hero-inner { grid-template-columns:1fr; padding-block:42px 26px; gap:18px }
   .hero-copy { max-width:560px }
   h1 { --title-size:clamp(3rem,9.5vw,4.5rem); margin:19px 0 16px }

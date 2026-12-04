@@ -14,47 +14,12 @@
     "height": 867,
     "shape": "tablet"
   },
-  "ipad-statistics": {
-    "width": 1200,
-    "height": 867,
-    "shape": "tablet"
-  },
-  "ipad-streaming": {
-    "width": 1200,
-    "height": 1660,
-    "shape": "tablet"
-  },
-  "iphone-cinema": {
-    "width": 660,
-    "height": 1359,
-    "shape": "phone"
-  },
   "iphone-dark-mode": {
     "width": 660,
     "height": 1359,
     "shape": "phone"
   },
-  "iphone-discover": {
-    "width": 660,
-    "height": 1359,
-    "shape": "phone"
-  },
-  "iphone-duo-discover": {
-    "width": 1200,
-    "height": 860,
-    "shape": "tablet"
-  },
-  "iphone-duo-library": {
-    "width": 1200,
-    "height": 860,
-    "shape": "tablet"
-  },
   "iphone-duo-movie-detail": {
-    "width": 1200,
-    "height": 860,
-    "shape": "tablet"
-  },
-  "iphone-duo-statistics": {
     "width": 1200,
     "height": 860,
     "shape": "tablet"
@@ -105,11 +70,6 @@
     "shape": "phone"
   },
   "iphone-where-to-watch": {
-    "width": 660,
-    "height": 1359,
-    "shape": "phone"
-  },
-  "iphone-ready-next-hightlight": {
     "width": 660,
     "height": 1359,
     "shape": "phone"
