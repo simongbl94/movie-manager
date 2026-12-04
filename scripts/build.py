@@ -72,7 +72,7 @@ def render(locale):
     f = content["footer"]
     hero = content["hero"]
     brand = '<img width="38" height="38" src="assets/brand/icon-64.png" alt="">'
-    urls = [("imprint","impressum.html"),("privacy",links["privacy"]),("support",links["support"]),("contact",links["contact"]),("store",links["store"])]
+    urls = [("imprint","impressum.html"),("privacy",links["privacy"]),("support",links["support"]),("contact",links["contact"]),("store",links["store"]),("pressKit","pressekit.html")]
     features = []
     for symbol, title, body in content["features"]["items"]:
         features.append(f'<article>{icon(symbol)}<h3>{escape(title)}</h3><p>{escape(body)}</p></article>')
