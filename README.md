@@ -6,16 +6,16 @@ Die fertige Website liegt in `public/`. Öffne `public/index.html` per Doppelkli
 
 | Was möchtest du ändern? | Datei oder Ordner |
 | --- | --- |
-| Überschriften, Beschreibungen, Navigation, Bildbeschreibungen und Presse | `src/locales/de.json` |
+| Überschriften, Beschreibungen, Navigation, Bildbeschreibungen und Presse | `src/locales/de.json` und `src/locales/en-GB.json` |
 | App Store, Datenschutz, Support, Kontakt und endgültige Webadresse | `src/links.json` |
 | Grundfarben, Abstände, Schrift, Gerätegrößen und Breakpoints | `public/styles.css` |
 | Screenshotwechsel, mobiles Menü und Bewegung beim Scrollen | `public/app.js` |
 | Reihenfolge und Aufbau der Abschnitte | `src/templates/index.html` |
 | Geräte, Icons und wiederverwendbare HTML-Elemente | `scripts/build.py` |
-| Veröffentlichte Kontaktdaten und Rechtstexte | `public/impressum.html`, `public/datenschutz.html` |
+| Veröffentlichte Kontaktdaten und Rechtstexte | `public/de/impressum.html`, `public/de/datenschutz.html`, `public/en/legal-notice.html`, `public/en/privacy.html` |
 | Screenshots, App-Icon, Store-Badge und Vorschaubild | `public/assets/` |
 
-**Texte bearbeiten.** Ändere beispielsweise `discover.body` in `de.json`, speichere die Datei und führe im Projektordner den folgenden Befehl aus. Er erzeugt die fertige Startseite mit Python 3. Zusätzliche Pakete werden dafür nicht benötigt.
+**Texte bearbeiten.** Ändere beispielsweise `discover.body` in `de.json`, speichere die Datei und führe im Projektordner den folgenden Befehl aus. Er erzeugt beide Startseiten mit Python 3. Zusätzliche Pakete werden dafür nicht benötigt.
 
 ```sh
 python3 scripts/build.py
@@ -36,8 +36,15 @@ python3 scripts/build.py
 
 Das ZIP enthält die vier Originalrahmen und die fertig gerahmten WebP-Bilder. Zum erneuten Einpassen kannst du die gewünschten Screenshot-PNGs aus deinem Projekt neben die Rahmen legen.
 
-Die fertigen Gerätebilder liegen in `public/assets/screens/`. Die Einträge unter `choices` und `alt` in der Sprachdatei steuern Bildauswahl und Bildbeschreibungen. Unter `library.ipad` und `library.iphone` legst du die beiden festen Mediathek-Ansichten fest.
+Die fertigen Gerätebilder liegen in `public/assets/screens/de/` und `public/assets/screens/en/`. Die Einträge unter `choices` und `alt` in der Sprachdatei steuern Bildauswahl und Bildbeschreibungen. Unter `library.ipad` und `library.iphone` legst du die beiden festen Mediathek-Ansichten fest.
 
 **Presse aktivieren.** Unter `press` sind Einträge für ifun und appgefahren vorbereitet. Trage pro Artikel die tatsächliche Überschrift unter `headline` und die Adresse unter `url` ein. Optional kannst du unter `logo` den relativen Pfad zu einem freigegebenen Logo ergänzen. Nach dem Erzeugen der Seite erscheinen vollständige Einträge oberhalb des Downloadbereichs.
 
-**Weitere Sprachen vorbereiten.** Kopiere `src/locales/de.json` beispielsweise nach `en-GB.json`, `fr.json`, `it.json`, `es.json`, `pt-PT.json` oder `uk.json`. Übersetze die Texte und Bildbeschreibungen, behalte Schlüssel und Bildnamen bei und ändere das Feld `lang`. Mit `python3 scripts/build.py --locale en-GB` erzeugst du die englische Variante als `public/index.html`. Der Build erzeugt jeweils eine Sprachversion. Für parallele Sprachverzeichnisse kannst du die Ausgaben getrennt veröffentlichen. Für fremdsprachige Veröffentlichungen auch das deutsche Store-Badge und das Social-Media-Bild in der jeweiligen Ausgabe lokalisieren. Mit dem Standardbefehl erzeugst du wieder die deutsche Seite.
+**Deutsch und Englisch (UK).** Die deutsche Startseite liegt in `public/de/index.html`, die englische in `public/en/index.html`. Der normale Build erzeugt beide. Die Datei `public/index.html` leitet zur deutschen Startseite weiter. Beim Veröffentlichen erzeugt GitHub Pages mit `--legacy-redirects` auch Weiterleitungen für die bisherigen Adressen von Impressum, Datenschutz und Pressekit. Mit `--locale de` oder `--locale en-GB` lässt sich auch eine einzelne Startseite neu erzeugen. Das Pressekit und die Rechtstexte sind eigenständige HTML-Dateien im jeweiligen Sprachverzeichnis. Die Sprachwahl im Footer führt zur entsprechenden Seite in der anderen Sprache.
+
+**Englische Screenshots.** Lege die PNGs mit demselben Bildnamen und dem Zusatz `-en` im Ordner `Resources/EN Screenshots` neben dem Repository ab (z. B. `iphone-statistics-en.png`). Der folgende Befehl erzeugt die beiden gerahmten WebP-Größen in `public/assets/screens/en/`. Solange für eine Ansicht kein englisches Bildpaar vorliegt, verwendet die englische Seite die vorhandene deutsche Aufnahme.
+
+```sh
+python3 scripts/prepare_screens.py --english "../Resources/EN Screenshots"
+python3 scripts/build.py
+```

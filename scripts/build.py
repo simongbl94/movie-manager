@@ -12,7 +12,30 @@ PUBLIC = ROOT / "public"
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+def write_redirect(filename, label):
+    target = "de/" + filename
+    web_target = "de/" if filename == "index.html" else target
+    html = f'''<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>{label} · Movie Manager</title>
+  <script>
+    const path = location.protocol === "file:" ? "{target}" : "{web_target}";
+    location.replace(path + location.search + location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0;url={target}">
+</head>
+<body><a href="{target}">{label}</a></body>
+</html>
+'''
+    (PUBLIC / filename).write_text(html, encoding="utf-8")
+
 def render(locale):
+    english = locale == "en-GB"
+    root = "../"
+    language_dir = "en" if english else "de"
+    output = PUBLIC / language_dir
     content = read_json(SOURCE / "locales" / f"{locale}.json")
     links = read_json(SOURCE / "links.json")
     icons = read_json(SOURCE / "icons.json")
@@ -31,7 +54,12 @@ def render(locale):
         screen = screens[name]
         phone = screen["shape"] == "phone"
         widths = (360, 660) if phone else (640, 1200)
-        src = f"assets/screens/{name}-"
+        folder = Path("assets/screens")
+        if english and all((PUBLIC / folder / "en" / f"{name}-{w}.webp").is_file() for w in widths):
+            folder /= "en"
+        else:
+            folder /= "de"
+        src = f"{root}{folder.as_posix()}/{name}-"
         return {
             "src": f"{src}{widths[1]}.webp",
             "srcset": ", ".join(f"{src}{w}.webp {w}w" for w in widths),
@@ -63,7 +91,12 @@ def render(locale):
         cards = []
         for entry in content["press"]:
             if entry["headline"] and entry["url"]:
-                logo = f'<img src="{escape(entry["logo"])}" alt="">' if entry.get("logo") else ""
+                logo = ""
+                if entry.get("logo"):
+                    logo_src = entry["logo"]
+                    if root and not logo_src.startswith(("https://", "http://", "/")):
+                        logo_src = root + logo_src
+                    logo = f'<img src="{escape(logo_src)}" alt="">'
                 cards.append(f'<a href="{escape(entry["url"])}">{logo}<span>{escape(entry["publication"])}</span><strong>{escape(entry["headline"])}</strong></a>')
         if not cards:
             return ""
@@ -71,18 +104,41 @@ def render(locale):
 
     f = content["footer"]
     hero = content["hero"]
-    brand = '<img width="38" height="38" src="assets/brand/icon-64.png" alt="">'
-    urls = [("imprint","impressum.html"),("privacy",links["privacy"]),("support",links["support"]),("contact",links["contact"]),("store",links["store"]),("pressKit","pressekit.html")]
+    store = links["storeUK"] if english else links["store"]
+    badge_lang = "en" if english else "de"
+    brand = f'<img width="38" height="38" src="{root}assets/brand/icon-64.png" alt="">'
+    urls = [
+        ("imprint", "legal-notice.html" if english else "impressum.html"),
+        ("privacy", "privacy.html" if english else links["privacy"]),
+        ("support", links["support"]),
+        ("contact", links["contact"]),
+        ("store", store),
+    ]
+    press_kit = link("press-kit.html" if english else "pressekit.html", f["pressKit"])
     features = []
     for symbol, title, body in content["features"]["items"]:
         features.append(f'<article>{icon(symbol)}<h3>{escape(title)}</h3><p>{escape(body)}</p></article>')
-    badge = f'<a class="store-badge" href="{escape(links["store"])}"><img src="assets/brand/appstore-de.svg" width="150" height="50" alt="{escape(content["storeLabel"])}"></a>'
+    badge = f'<a class="store-badge" href="{escape(store)}"><img src="{root}assets/brand/appstore-{badge_lang}.svg" width="150" height="50" alt="{escape(content["storeLabel"])}"></a>'
     site_base = links["websiteUrl"].rstrip("/") + "/" if links["websiteUrl"] else ""
+    page_url = site_base + language_dir + "/"
+    language_links = []
+    for code, label, flag, href in [
+        ("de", "Deutsch", "de", root + "de/index.html"),
+        ("en-GB", "English (UK)", "gb", root + "en/index.html"),
+    ]:
+        current = ' aria-current="page"' if code == locale else ""
+        language_links.append(
+            f'<a href="{href}" lang="{code}" hreflang="{code}" title="{label}"{current}>'
+            f'<img src="{root}assets/flags/{flag}.svg" alt="{label}" width="30" height="18"></a>'
+        )
+    switch_label = "Choose language" if english else "Sprache wählen"
+    language_switch = f'<span class="language-switch" role="group" aria-label="{switch_label}">{"".join(language_links)}</span>'
     values = dict(
         lang=locale, locale=locale.replace("-","_") if "-" in locale else {"de":"de_DE"}.get(locale,locale),
-        title=escape(content["title"]), description=escape(content["description"]),siteBase=escape(site_base),
-        canonical=f'<link rel="canonical" href="{escape(site_base)}"><meta property="og:url" content="{escape(site_base)}">' if site_base else "",
-        store=escape(links["store"]), brandIcon=brand, nav="".join(link("#"+a,b) for a,b in content["navigation"]),
+        title=escape(content["title"]), description=escape(content["description"]),root=root, socialImage=escape(site_base + ("assets/pressekit/app-logo.png" if english else "assets/art/social.jpg")),
+        languageSwitch=language_switch, pressKitLink=press_kit,
+        canonical=f'<link rel="canonical" href="{escape(page_url)}"><meta property="og:url" content="{escape(page_url)}"><link rel="alternate" hreflang="de" href="{escape(site_base)}de/"><link rel="alternate" hreflang="en-GB" href="{escape(site_base)}en/">' if site_base else "",
+        store=escape(store), brandIcon=brand, nav="".join(link("#"+a,b) for a,b in content["navigation"]),
         downloadIcon=icon("download"), menuIcon=icon("menu"),phoneIcon=icon("smartphone"),playIcon=icon("play"),
         heroLabel=escape(hero["label"]),headline=" ".join(f'<span>{escape(line)}</span>' for line in hero["lines"]),
         heroDevices="".join([
@@ -111,9 +167,19 @@ def render(locale):
         values[prefix+"Controls"] = controls(section,target)
         values[prefix+"Image"] = device(section["choices"][0][0],"switch-image")
     template = Template((SOURCE / "templates/index.html").read_text(encoding="utf-8"))
-    (PUBLIC / "index.html").write_text(template.substitute(values),encoding="utf-8")
+    output.mkdir(exist_ok=True)
+    (output / "index.html").write_text(template.substitute(values),encoding="utf-8")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--locale",default="de")
-    render(parser.parse_args().locale)
+    parser.add_argument("--locale", choices=["de", "en-GB"])
+    parser.add_argument("--legacy-redirects", action="store_true", help="Include the former legal and press page URLs in the deployment.")
+    args = parser.parse_args()
+    selected = args.locale
+    for locale in ([selected] if selected else ["de", "en-GB"]):
+        render(locale)
+    if selected != "en-GB":
+        write_redirect("index.html", "Zur deutschen Startseite")
+    if args.legacy_redirects:
+        for filename, label in [("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz"), ("pressekit.html", "Pressekit")]:
+            write_redirect(filename, label)

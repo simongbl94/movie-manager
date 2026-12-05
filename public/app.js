@@ -23,13 +23,24 @@ document.addEventListener("click", event => {
 window.matchMedia("(min-width: 761px)").addEventListener("change", () => setMenu(false));
 
 for (const group of document.querySelectorAll(".switches")) {
+  const buttons = group.querySelectorAll("button");
+  let displayedButton = group.querySelector('[aria-pressed="true"]');
   let latestSelection;
+  function select(button) {
+    for (const other of buttons) {
+      other.setAttribute("aria-pressed", String(other === button));
+    }
+  }
   group.addEventListener("click", async event => {
     const button = event.target.closest("button[data-view]");
-    if (!button) return;
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    select(button);
+    if (button === displayedButton) {
+      latestSelection = null;
+      return;
+    }
     const image = new Image();
     latestSelection = image;
-    if (button.getAttribute("aria-pressed") === "true") return;
     const stage = document.getElementById(button.getAttribute("aria-controls"));
     const frame = stage.querySelector(".switch-image");
     const view = JSON.parse(button.dataset.view);
@@ -39,15 +50,14 @@ for (const group of document.querySelectorAll(".switches")) {
     try {
       await image.decode();
     } catch {
+      if (image === latestSelection) select(displayedButton);
       return;
     }
     if (image !== latestSelection) return;
     image.classList.add("changed");
     frame.dataset.shape = view.shape;
     frame.replaceChildren(image);
-    for (const other of group.querySelectorAll("button")) {
-      other.setAttribute("aria-pressed", String(other === button));
-    }
+    displayedButton = button;
   });
 }
 

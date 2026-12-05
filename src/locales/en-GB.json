@@ -1,0 +1,28 @@
+{
+  "lang": "en-GB",
+  "title": "Movie Manager – Your entertainment. One app.",
+  "description": "Explore films and TV shows, find out where to watch them and keep track of your own collection. All in one place.",
+  "hero": {"label":"For iPhone and iPad","lines":["Your","entertainment.","One app."],"explore":"Explore the app","free":"Free. Ad-free."},
+  "navigation": [["entdecken","Explore"],["mediathek","Library"],["listen","Lists"],["funktionen","Features"]],
+  "downloadButton":"Download","menu":"Menu","skip":"Skip to content","mainNav":"Main navigation","storeLabel":"Download Movie Manager on the App Store",
+  "discover":{"label":"Explore","title":"Find your next favourite.","body":"What’s on your channels tonight? What’s coming to the cinema? Explore trending titles, popular films and new TV shows, or browse the catalogue of your favourite channel.","choices":[["iphone-trending","Trending"],["iphone-streaming","Channels"],["iphone-next-cinema","Coming Soon to Cinemas"]]},
+  "channels":{"label":"Channels","title":"Where to Watch","body":"Find out which channels let you stream, rent or buy a film or TV show. Before you settle in for the evening, you’ll know whether it’s included in one of your subscriptions.","image":"iphone-where-to-watch"},
+  "library":{"label":"Library","title":"Your collection at a glance.","body":"Which films do you own on Blu-ray? Which TV shows have you bought digitally? Keep your DVDs, Blu-rays and digital purchases together in your library. When you add a title, Movie Manager can fill in the details and fetch the cover for you.","ipad":"ipad-library","iphone":"iphone-statistics"},
+  "lists":{"label":"Lists","title":"Your films. Your lists.","body":"Save a friend’s recommendation, shortlist films for your next night in or bring all your favourite Christmas films together. Use Custom Lists to organise films and TV shows however you like."},
+  "features":{"label":"Features","title":"More ways to enjoy your films.","items":[
+    ["bell-ring","Cinema Reminders","Get a reminder when a film you want to see reaches cinemas."],
+    ["cloud","iCloud Sync","Keep your library and lists in sync across your devices."],
+    ["share-2","Share","Send a film recommendation to a friend."],
+    ["sliders-horizontal","Filter your collection","Filter by format, release year, running time and more."],
+    ["clapperboard","Cast and film details","See the plot, cast and ratings at a glance."],
+    ["smartphone","Widgets","Access Cinema Reminders, your Watchlist and shortcuts."],
+    ["map-pin","Nearby cinemas","Find a cinema near you."],
+    ["heart","Watchlist and Favourites","Save films to your Watchlist or add them to Favourites."],
+    ["circle-check","Watched","Mark a film, a season or a single episode as watched."]]},
+  "devices":{"label":"Devices","title":"Your entertainment. On every device.","body":"Save a recommendation on your iPhone while you’re out and find it on your iPad that evening. With iCloud Sync, your library and lists are always to hand on both devices.","choices":[["ipad-movie-detail","iPad"],["iphone-duo-movie-detail","iPhone Duo"],["iphone-movie-detail","iPhone"]]},
+  "look":{"title":"Light or dark?","body":"Choose the look for your next film night.","images":["iphone-light-mode","iphone-dark-mode"]},
+  "download":{"title":"Ready for your next film night?","body":"Download Movie Manager for iPhone and iPad and keep your library and Watchlist together."},
+  "pressTitle":"Movie Manager in the press","press":[{"publication":"ifun","headline":"","url":"","logo":""},{"publication":"appgefahren","headline":"","url":"","logo":""}],
+  "footer":{"imprint":"Legal notice","privacy":"Privacy","support":"Support","contact":"Contact","store":"App Store","pressKit":"Press kit","credit":"Film data and images from","providers":"Channel availability information from","rights":"All images belong to their respective rights holders."},
+  "alt":{"ipad-movie-detail":"Film details for Love, Simon on iPad","iphone-trending":"Trending films and current picks from different channels on iPhone","iphone-next-cinema":"Coming Soon to Cinemas on iPhone, with release dates","iphone-statistics":"Statistics for your library on iPhone","iphone-streaming":"The Channels section in Explore","iphone-dark-mode":"Film details in dark mode","iphone-light-mode":"Film details in light mode","iphone-movie-detail":"Overview and cast of Love, Simon on iPhone","iphone-where-to-watch":"Where to Watch on iPhone, showing channels and purchase options","iphone-library":"Cover artwork for films and TV shows saved in the Library","ipad-library":"Films and TV shows in the Library on iPad","ipad-discover":"Explore on iPad, showing featured films and channel picks","iphone-duo-movie-detail":"Film details on the unfolded iPhone Duo","iphone-lists":"Custom Lists, Watchlist and Favourites","iphone-list-details":"Films saved in a custom list"}
+}

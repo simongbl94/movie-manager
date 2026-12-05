@@ -1,4 +1,5 @@
 """Compose the supplied screenshots with the original PNG bezels. Requires Pillow."""
+import argparse
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -46,24 +47,34 @@ def compose(path):
     return canvas
 
 
-def main():
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+def main(english=None):
+    source_dir = english if english else ROOT
+    output = OUTPUT / ("en" if english else "de")
     metadata = ROOT / "src/screen-sizes.json"
     dimensions = json.loads(metadata.read_text(encoding="utf-8")) if metadata.exists() else {}
-    sources = sorted(path for path in ROOT.glob("*.png")
+    sources = sorted(path for path in source_dir.glob("*-en.png" if english else "*.png")
                      if path.stem.startswith(("iphone-", "ipad-")) and path.stem not in BEZELS)
     if not sources:
-        raise SystemExit("Place the screenshot PNGs in the project directory first.")
+        raise SystemExit(f"No matching screenshot PNGs found in {source_dir}.")
+    output.mkdir(parents=True, exist_ok=True)
     for path in sources:
+        name = path.stem[:-3] if english else path.stem
         result = compose(path)
         phone = path.stem.startswith("iphone-") and result.height > result.width
-        for width in ((360, 660) if phone else (640, 1200)):
+        widths = (360, 660) if phone else (640, 1200)
+        size = {"width": widths[-1], "height": round(widths[-1] * result.height / result.width), "shape": "phone" if phone else "tablet"}
+        if english and dimensions.get(name) != size:
+            raise ValueError(f"{path.name} must match the dimensions of the default screenshot {name}.")
+        for width in widths:
             height = round(width * result.height / result.width)
             image = result.resize((width, height), Image.Resampling.LANCZOS)
-            image.save(OUTPUT / f"{path.stem}-{width}.webp", quality=88, method=5)
-        dimensions[path.stem] = {"width": width, "height": height, "shape": "phone" if phone else "tablet"}
-    metadata.write_text(json.dumps(dimensions, indent=2) + "\n", encoding="utf-8")
+            image.save(output / f"{name}-{width}.webp", quality=88, method=5)
+        dimensions[name] = size
+    if not english:
+        metadata.write_text(json.dumps(dimensions, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--english", type=Path, metavar="DIRECTORY", help="Prepare English screenshots named *-en.png.")
+    main(parser.parse_args().english)

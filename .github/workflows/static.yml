@@ -27,8 +27,8 @@ jobs:
       - name: GitHub Pages vorbereiten
         uses: actions/configure-pages@v5
 
-      - name: Startseite erstellen
-        run: python3 scripts/build.py
+      - name: Sprachversionen und Weiterleitungen erstellen
+        run: python3 scripts/build.py --legacy-redirects
 
       - name: Website hochladen
         uses: actions/upload-pages-artifact@v3
