@@ -1,6 +1,6 @@
 {
   "lang": "de",
-  "title": "Movie Manager – Filmverwaltung und Streamingguide",
+  "title": "Movie Manager - Filmverwaltung und Streamingguide",
   "description": "Entdecke neue Filme und Serien, finde heraus, wo sie verfügbar sind, und verwalte deine persönliche Mediathek. Alles an einem Ort.",
   "hero": {"label":"Für iPhone und iPad","lines":["Dein","Entertainment.","Eine App."],"explore":"App entdecken","free":"Kostenlos. Werbefrei."},
   "navigation": [["entdecken","Entdecken"],["mediathek","Mediathek"],["listen","Listen"],["funktionen","Funktionen"]],
