@@ -13,15 +13,15 @@
   "library":{"label":"Mediathek","title":"Deine Sammlung. Dein Überblick.","body":"Welche Filme hast du auf Blu-ray? Welche Serien hast du digital gekauft? Verwalte DVDs, Blu-rays und digitale Käufe in deiner persönlichen Mediathek. Beim Hinzufügen kannst du Cover und Filmdaten automatisch übernehmen.","ipad":"ipad-library","iphone":"iphone-statistics"},
   "lists":{"label":"Listen","title":"Deine Filme. Deine Listen.","body":"Merke dir Empfehlungen, sammle Ideen für den nächsten Filmabend oder stelle deine liebsten Weihnachtsfilme zusammen. In deinen eigenen Listen finden Filme und Serien genau so zusammen, wie du es möchtest."},
   "features":{"label":"Funktionen","title":"Noch mehr Möglichkeiten.","items":[
-    ["bell-ring","Kinoerinnerungen","Lass dich zum Kinostart deines Wunschfilms erinnern."],
+    ["bell","Kinoerinnerungen","Lass dich zum Kinostart deines Wunschfilms erinnern."],
     ["cloud","iCloud-Synchronisation","Deine Mediathek und Listen auf allen Geräten."],
-    ["share-2","Titel teilen","Teile deinen Filmtipp mit Freunden."],
-    ["sliders-horizontal","Gezielt filtern","Nach Medium, Erscheinungsjahr, Laufzeit und mehr."],
+    ["share","Titel teilen","Teile deinen Filmtipp mit Freunden."],
+    ["list-filter","Gezielt filtern","Nach Medium, Erscheinungsjahr, Laufzeit und mehr."],
     ["clapperboard","Cast und Filmdetails","Handlung, Besetzung und Bewertungen auf einen Blick."],
-    ["smartphone","Widgets","Kinoerinnerungen, Merkliste und Kurzbefehle."],
+    ["layout-grid","Widgets","Kinoerinnerungen, Merkliste und Kurzbefehle."],
     ["map-pin","Kinos in der Nähe","Finde ein Kino in deiner Umgebung."],
     ["heart","Merkliste und Favoriten","Merke dir Filme für später und markiere deine Favoriten."],
-    ["circle-check","Gesehen-Status","Behalte den Überblick bis zur einzelnen Episode."]
+    ["eye","Gesehen-Status","Behalte den Überblick bis zur einzelnen Episode."]
   ]},
   "devices":{"label":"Geräte","title":"Dein Entertainment. Auf jedem deiner Geräte.","body":"Unterwegs einen Filmtipp auf dem iPhone merken und abends auf dem iPad wiederfinden. Mit der iCloud-Synchronisation hast du deine Mediathek und deine Listen auf beiden Geräten zur Hand.","choices":[["ipad-movie-detail","iPad"],["iphone-duo-movie-detail","iPhone Duo"],["iphone-movie-detail","iPhone"]]},
   "look":{"title":"Hell oder dunkel?","body":"Du entscheidest, wie dein Filmabend aussieht.","images":["iphone-light-mode","iphone-dark-mode"]},
