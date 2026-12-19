@@ -25,18 +25,17 @@ button:focus-visible, a:focus-visible { outline: 3px solid #99d7ff; outline-offs
 .ico { width: 1.2em; height: 1.2em; flex: none; display: inline-block; vertical-align: middle }
 .topbar { position: sticky; top: 0; z-index: 10; background: rgba(8,11,18,.94) }
 .topbar.scrolled { background: rgba(8,11,18,.83); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px) }
-.navbar,.nav-actions,.brand,.navbar nav,.hero-actions,.closing-actions { display: flex; align-items: center }
-.navbar { color:var(--muted); min-height: var(--nav-h); justify-content: space-between; gap: 22px }
+.navbar,.brand,.navbar nav,.hero-actions,.closing-actions { display: flex; align-items: center }
+.navbar { position:relative; color:var(--muted); min-height: var(--nav-h); justify-content: space-between; gap: 22px }
 .brand { gap: 10px; color: #fff; font-size: 1.14rem; font-weight: 690; letter-spacing: -.045em; white-space: nowrap }
 .brand img { border-radius: 23%; display: block }
 .navbar nav { gap: clamp(18px,2.6vw,40px) }
 .navbar nav a, footer nav a { font-size: .9rem; font-weight: 520; padding-block: 12px }
 .navbar nav a:hover, footer nav a:hover { text-decoration:underline; text-underline-offset:3px }
 .explore:hover { color: var(--blue) }
-.nav-actions { gap: 10px }
-.nav-download { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 20px; border-radius: 999px; background: #248eea; color: #fff; font-size: .9rem; font-weight: 620; border: 1px solid #ffffff26 }
-.nav-download:hover { background: #2169d5 }
-.menu-button { display: none; background: transparent; border: 1px solid var(--line); border-radius: 14px; width: 44px; height: 44px }
+.navbar .store-badge { align-items:center; min-height:44px }
+.navbar .store-badge img { width:120px }
+.menu-button { display:none; border:0; padding:0; background:none; color:var(--ink) }
 .hero { position: relative; isolation: isolate; overflow: hidden; background: #000000 linear-gradient(to bottom, #248eea, #000000 70%, #000000) }
 .hero-inner { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); gap: clamp(18px,2.5vw,40px); align-items: center; min-height: clamp(580px,47vw,705px); padding-block: clamp(46px,4vw,70px); position: relative }
 .hero-intro { container-type: inline-size }
@@ -136,10 +135,11 @@ footer { color:var(--muted); background:var(--bg); padding-block: 30px 36px; bor
 .footer-top,footer nav { display:flex; align-items:center; flex-wrap:wrap; gap:20px }
 .footer-top { justify-content:space-between; padding-bottom:20px; border-bottom:1px solid var(--line) }
 footer .footer-tools { display:inline-flex; align-items:center; gap:20px }
-footer .language-switch { display:inline-flex; align-items:center; gap:2px }
-footer .language-switch a { display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:6px }
-footer .language-switch img { display:block; width:30px; height:18px; object-fit:cover; border-radius:2px; box-shadow:0 0 0 1px var(--line) }
-footer .language-switch a[aria-current="page"] img { outline:2px solid var(--blue); outline-offset:2px }
+.language-switch { display:inline-flex; align-items:center; gap:2px }
+.language-switch a { display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:6px }
+.language-switch img { display:block; width:30px; height:18px; object-fit:cover; border-radius:2px; box-shadow:0 0 0 1px var(--line) }
+.language-switch a[aria-current="page"] img { outline:2px solid var(--blue); outline-offset:2px }
+.navbar .language-switch { display:none }
 footer .subpage-nav { justify-content:flex-end }
 footer p { margin-top:18px; font-size:.8rem; text-align:left }
 footer p a { text-decoration:underline; text-underline-offset:2px }
@@ -165,15 +165,33 @@ footer p a { text-decoration:underline; text-underline-offset:2px }
 }
 @media(max-width:760px) {
   :root { --nav-h:64px; --gutter:22px }
-  .js .menu-button { display:grid; place-items:center }
+  .js .menu-button {
+    display:grid; place-items:center; position:relative; order:2; width:34px; height:34px;
+    background:#ffffff14; border-radius:50%;
+  }
+  .menu-button::before { content:""; position:absolute; inset:-5px; border-radius:50% }
+  .menu-button .ico { width:18px; height:18px; stroke-width:2 }
+  .menu-button[aria-expanded="true"] { background:#ffffff28 }
   .brand { font-size:1.03rem; gap:8px }
   .brand img { width:32px; height:32px }
-  .navbar { gap:8px; flex-wrap:wrap }
-  .navbar nav { order:3; flex: 1 0 100%; justify-content:space-between; padding-bottom:8px; gap:8px }
-  .js .navbar nav { display:none; position:absolute; left:0; right:0; top:100%; background:#0d121c; padding:10px var(--gutter) 16px }
-  .js .navbar nav.open { display:grid; grid-template-columns:repeat(2,1fr) }
-  .navbar nav a { min-height:44px }
-  .nav-download { min-height:44px; padding:8px 13px }
+  .navbar { gap:12px; flex-wrap:wrap }
+  .navbar .store-badge { margin-left:auto }
+  .navbar .store-badge img { width:clamp(94px,27vw,112px) }
+  .navbar nav { order:3; flex:1 0 100%; justify-content:space-between; flex-wrap:wrap; gap:8px }
+  .js .navbar nav {
+    display:none; position:absolute; top:calc(100% - 4px); right:0; width:min(204px,100%);
+    max-height:calc(100dvh - var(--nav-h) - 12px); overflow-y:auto; overscroll-behavior:contain;
+    padding:6px; gap:0; border-radius:18px; border:1px solid var(--line);
+    background:rgba(28,28,30,.97); box-shadow:0 12px 36px #0006; color:var(--ink);
+  }
+  .js .navbar nav.open { display:grid; grid-template-columns:1fr }
+  .js .navbar nav > a {
+    display:flex; align-items:center; min-height:44px; padding:8px 14px;
+    border-radius:12px; font-size:1rem; text-decoration:none;
+  }
+  .js .navbar nav > a:is(:hover,:focus-visible,:active) { background:#ffffff12 }
+  .navbar .language-switch { display:flex; justify-content:center; gap:12px; padding-block:4px }
+  .js .navbar nav a:focus-visible { outline-offset:-2px }
   .hero-inner { grid-template-columns:1fr; padding-block:42px 26px; gap:18px }
   .hero-copy { max-width:560px }
   h1 { --title-size:clamp(3rem,9.5vw,4.5rem); margin:19px 0 16px }
@@ -216,9 +234,10 @@ footer p a { text-decoration:underline; text-underline-offset:2px }
   .library-phone { right:4%; width:21% }
 }
 @media(max-width:360px) {
-  .nav-download .ico { display:none }
   .brand { font-size:.96rem }
-  .nav-actions { gap:6px }
+  .navbar { gap:8px }
+  .navbar .brand { gap:6px; font-size:.9rem }
+  .navbar .brand img { width:26px; height:26px }
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }

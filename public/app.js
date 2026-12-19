@@ -10,17 +10,24 @@ function setMenu(open) {
 }
 
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-nav.addEventListener("click", () => setMenu(false));
+nav.addEventListener("click", event => {
+  if (event.target.closest("a")) setMenu(false);
+});
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
     setMenu(false);
     menu.focus();
   }
 });
-document.addEventListener("click", event => {
-  if (!header.contains(event.target)) setMenu(false);
-});
-window.matchMedia("(min-width: 761px)").addEventListener("change", () => setMenu(false));
+function closeOutsideMenu(event) {
+  if (nav.classList.contains("open") && !nav.contains(event.target) && !menu.contains(event.target)) {
+    setMenu(false);
+  }
+}
+document.addEventListener("click", closeOutsideMenu);
+document.addEventListener("focusin", closeOutsideMenu);
+window.matchMedia("(max-width: 760px)").addEventListener("change", () => setMenu(false));
+window.addEventListener("pageshow", () => setMenu(false));
 
 for (const group of document.querySelectorAll(".switches")) {
   const buttons = group.querySelectorAll("button");

@@ -13,18 +13,24 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def write_redirect(filename, label):
+    home = filename == "index.html"
     target = "de/" + filename
-    web_target = "de/" if filename == "index.html" else target
+    if home:
+        redirect = '''const language = navigator.languages?.[0] || navigator.language || "";
+    const folder = /^de(?:-|$)/i.test(language) ? "de/" : "en/";
+    const path = location.protocol === "file:" ? folder + "index.html" : folder;'''
+    else:
+        redirect = f'const path = "{target}";'
     html = f'''<!doctype html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <title>{label} · Movie Manager</title>
   <script>
-    const path = location.protocol === "file:" ? "{target}" : "{web_target}";
+    {redirect}
     location.replace(path + location.search + location.hash);
   </script>
-  <meta http-equiv="refresh" content="0;url={target}">
+  <noscript><meta http-equiv="refresh" content="0;url={target}"></noscript>
 </head>
 <body><a href="{target}">{label}</a></body>
 </html>
@@ -118,7 +124,11 @@ def render(locale):
     features = []
     for symbol, title, body in content["features"]["items"]:
         features.append(f'<article>{icon(symbol)}<h3>{escape(title)}</h3><p>{escape(body)}</p></article>')
-    badge = f'<a class="store-badge" href="{escape(store)}"><img src="{root}assets/brand/appstore-{badge_lang}.svg" width="150" height="50" alt="{escape(content["storeLabel"])}"></a>'
+    def store_badge(variant=""):
+        src = f"{root}assets/brand/appstore-{badge_lang}{variant}.svg"
+        return (f'<a class="store-badge" href="{escape(store)}">'
+                f'<img src="{src}" width="120" height="40" alt="{escape(content["storeLabel"])}"></a>')
+
     site_base = links["websiteUrl"].rstrip("/") + "/" if links["websiteUrl"] else ""
     page_url = site_base + language_dir + "/"
     language_links = []
@@ -138,15 +148,15 @@ def render(locale):
         title=escape(content["title"]), description=escape(content["description"]),root=root, socialImage=escape(site_base + ("assets/pressekit/app-logo.png" if english else "assets/art/social.jpg")),
         languageSwitch=language_switch, pressKitLink=press_kit,
         canonical=f'<link rel="canonical" href="{escape(page_url)}"><meta property="og:url" content="{escape(page_url)}"><link rel="alternate" hreflang="de" href="{escape(site_base)}de/"><link rel="alternate" hreflang="en-GB" href="{escape(site_base)}en/">' if site_base else "",
-        store=escape(store), brandIcon=brand, nav="".join(link("#"+a,b) for a,b in content["navigation"]),
-        downloadIcon=icon("download"), menuIcon=icon("menu"),phoneIcon=icon("smartphone"),playIcon=icon("play"),
+        headerBadge=store_badge("-white"), brandIcon=brand, nav="".join(link("#"+a,b) for a,b in content["navigation"]),
+        menuIcon=icon("menu"),phoneIcon=icon("smartphone"),playIcon=icon("play"),
         heroLabel=escape(hero["label"]),headline=" ".join(f'<span>{escape(line)}</span>' for line in hero["lines"]),
         heroDevices="".join([
             device("ipad-discover", "hero-ipad", True),
             device("iphone-library", "hero-iphone", True),
             device("iphone-duo-movie-detail", "hero-duo", True),
         ]),
-        storeBadge=badge,libraryCopy=copy(content["library"]),
+        storeBadge=store_badge(),libraryCopy=copy(content["library"]),
         libraryImage=device(content["library"]["ipad"], "library-tablet"),
         libraryPhone=device(content["library"]["iphone"],"library-phone"),listCopy=copy(content["lists"]),
         listImages=device("iphone-list-details","list-rear")+device("iphone-lists","list-front"),
@@ -158,7 +168,7 @@ def render(locale):
         closingTitle=escape(content["download"]["title"]),closingBody=escape(content["download"]["body"]),
         footerLinks="".join(link(href,f[key]) for key,href in urls),
         credit=f["credit"],providers=f["providers"],rights=f["rights"])
-    for key in ["skip","menu","mainNav","downloadButton"]:
+    for key in ["skip","menu","mainNav"]:
         values[key] = escape(content[key])
     for key in ["explore","free"]:
         values[key] = escape(hero[key])

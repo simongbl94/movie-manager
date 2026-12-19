@@ -4,7 +4,7 @@
   "description": "Explore films and TV shows, find out where to watch them and keep track of your own collection. All in one place.",
   "hero": {"label":"For iPhone and iPad","lines":["Your","entertainment.","One app."],"explore":"Explore the app","free":"Free. Ad-free."},
   "navigation": [["entdecken","Explore"],["mediathek","Library"],["listen","Lists"],["funktionen","Features"]],
-  "downloadButton":"Download","menu":"Menu","skip":"Skip to content","mainNav":"Main navigation","storeLabel":"Download Movie Manager on the App Store",
+  "menu":"Menu","skip":"Skip to content","mainNav":"Main navigation","storeLabel":"Download Movie Manager on the App Store",
   "discover":{"label":"Explore","title":"Find your next favourite.","body":"What’s on your channels tonight? What’s coming to the cinema? Explore trending titles, popular films and new TV shows, or browse the catalogue of your favourite channel.","choices":[["iphone-trending","Trending"],["iphone-streaming","Channels"],["iphone-next-cinema","Coming Soon to Cinemas"]]},
   "channels":{"label":"Channels","title":"Where to Watch","body":"Find out which channels let you stream, rent or buy a film or TV show. Before you settle in for the evening, you’ll know whether it’s included in one of your subscriptions.","image":"iphone-where-to-watch"},
   "library":{"label":"Library","title":"Your collection at a glance.","body":"Which films do you own on Blu-ray? Which TV shows have you bought digitally? Keep your DVDs, Blu-rays and digital purchases together in your library. When you add a title, Movie Manager can fill in the details and fetch the cover for you.","ipad":"ipad-library","iphone":"iphone-statistics"},
