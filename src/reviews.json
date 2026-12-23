@@ -1,48 +1,5 @@
 {
-  "asOf": "2026-12-23",
-  "average": 4.9,
-  "count": 11,
-  "url": "https://apps.apple.com/de/app/6775879799?see-all=reviews&platform=iphone",
   "reviews": [
-    {
-      "author": "Major Tom DE",
-      "date": "2026-06-19",
-      "stars": 5,
-      "de": {
-        "title": "Megaaaa",
-        "text": "Die App wurde mir heute über iPhone-Ticker empfohlen und hat sofort eine alternative App, die ich bisher eingesetzt habe, ersetzt."
-      },
-      "en-GB": {
-        "title": "Amaaaazing",
-        "text": "I heard about the app on iPhone-Ticker today and it immediately replaced the other app I’d been using."
-      }
-    },
-    {
-      "author": "Schnappadullich",
-      "date": "2026-07-02",
-      "stars": 4,
-      "de": {
-        "title": "Mediathek einfach zu füllen aber ungünstig zu verwalten",
-        "text": "[…] Es lassen sich nicht einzelne Staffeln mit einem Rutsch abhaken, sondern nur die komplette Serie. […]"
-      },
-      "en-GB": {
-        "title": "Easy to add to the library, awkward to manage",
-        "text": "[…] You can’t mark individual seasons as watched in one go, only the entire series. […]"
-      }
-    },
-    {
-      "author": "PhilippW92",
-      "date": "2026-06-18",
-      "stars": 5,
-      "de": {
-        "title": "Tolle App für Filmfans",
-        "text": "Die App funktioniert tadellos. Ich konnte meine gesamte Sammlung digitalisieren – egal ob DVDs, Blu-rays oder digital gekaufte Filme. […]"
-      },
-      "en-GB": {
-        "title": "Great app for film fans",
-        "text": "The app works perfectly. I was able to digitise my entire collection, from DVDs and Blu-rays to films I’d bought digitally. […]"
-      }
-    },
     {
       "author": "zeyuto",
       "date": "2026-09-09",
@@ -54,6 +11,19 @@
       "en-GB": {
         "title": "Perfect",
         "text": "A really great app. I’d love to be able to choose the background image on each film’s page […]"
+      }
+    },
+    {
+      "author": "Tastenfreund123",
+      "date": "2026-07-03",
+      "stars": 5,
+      "de": {
+        "title": "Sehr gute und nützliche App",
+        "text": "Mehr gibt es da nicht zu sagen."
+      },
+      "en-GB": {
+        "title": "Very good and useful app",
+        "text": "There’s nothing more to say."
       }
     },
     {
@@ -70,6 +40,19 @@
       }
     },
     {
+      "author": "Major Tom DE",
+      "date": "2026-06-19",
+      "stars": 5,
+      "de": {
+        "title": "Megaaaa",
+        "text": "Die App wurde mir heute über iPhone-Ticker empfohlen und hat sofort eine alternative App, die ich bisher eingesetzt habe, ersetzt."
+      },
+      "en-GB": {
+        "title": "Amaaaazing",
+        "text": "I heard about the app on iPhone-Ticker today and it immediately replaced the other app I’d been using."
+      }
+    },
+    {
       "author": "Denssen",
       "date": "2026-06-19",
       "stars": 5,
@@ -83,16 +66,29 @@
       }
     },
     {
-      "author": "Tastenfreund123",
-      "date": "2026-07-03",
+      "author": "PhilippW92",
+      "date": "2026-06-18",
       "stars": 5,
       "de": {
-        "title": "Sehr gute und nützliche App",
-        "text": "Mehr gibt es da nicht zu sagen."
+        "title": "Tolle App für Filmfans",
+        "text": "Die App funktioniert tadellos. Ich konnte meine gesamte Sammlung digitalisieren – egal ob DVDs, Blu-rays oder digital gekaufte Filme. […]"
       },
       "en-GB": {
-        "title": "Very good and useful app",
-        "text": "There’s nothing more to say."
+        "title": "Great app for film fans",
+        "text": "The app works perfectly. I was able to digitise my entire collection, from DVDs and Blu-rays to films I’d bought digitally. […]"
+      }
+    },
+    {
+      "author": "Schnappadullich",
+      "date": "2026-07-02",
+      "stars": 4,
+      "de": {
+        "title": "Mediathek einfach zu füllen aber ungünstig zu verwalten",
+        "text": "[…] Es lassen sich nicht einzelne Staffeln mit einem Rutsch abhaken, sondern nur die komplette Serie. […]"
+      },
+      "en-GB": {
+        "title": "Easy to add to the library, awkward to manage",
+        "text": "[…] You can’t mark individual seasons as watched in one go, only the entire series. […]"
       }
     }
   ]

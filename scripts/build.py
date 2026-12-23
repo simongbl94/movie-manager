@@ -118,16 +118,9 @@ def render(locale):
             label = day.strftime("%d/%m/%Y" if english else "%d.%m.%Y")
             return f'<time datetime="{day.isoformat()}">{label}</time>'
 
-        average = f'{data["average"]:.1f}'
-        if not english:
-            average = average.replace(".", ",")
         out_of = escape(labels["outOf"])
-        summary = (
-            f'<a class="review-summary" href="{escape(data["url"])}" hreflang="de" target="_blank" rel="noopener noreferrer">'
-            f'<strong>{average} {out_of}</strong>'
-            f'<span>{data["count"]} {escape(labels["ratings"])} {icon("arrow-up-right")}</span></a>'
-            f'<p class="review-date">{escape(labels["asOf"])} {display_date(data["asOf"])}</p>'
-        )
+        note = labels.get("translationNote")
+        summary = f'<p class="review-note">{escape(note)}</p>' if note else ""
         cards = []
         for review in data["reviews"]:
             stars = review["stars"]
