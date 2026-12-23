@@ -1,0 +1,31 @@
+[
+  {
+    "publication": "ifun · iPhone-Ticker",
+    "url": "https://www.iphone-ticker.de/movie-manager-kostenloses-werkzeug-fuer-film-und-serienfans-280025/",
+    "image": "iphone-ticker.jpg",
+    "de": "Eine kostenlose App für Film- und Serienfans",
+    "en-GB": "A free app for film and TV fans"
+  },
+  {
+    "publication": "appgefahren",
+    "url": "https://www.appgefahren.de/movie-manager-verraet-euch-wo-ein-filme-laeuft-401220.html",
+    "image": "appgefahren.jpg",
+    "de": "Movie Manager zeigt, wo dein Film läuft",
+    "en-GB": "Movie Manager shows you where to watch your film"
+  },
+  {
+    "publication": "Frag Fitty",
+    "url": "https://fragfitty.de/artikel/serien-filme-tracker-apps-laufband-ergometer",
+    "image": "fragfitty.jpg",
+    "de": "Zehn Serien-Tracker für Laufband und Ergometer",
+    "en-GB": "Ten TV trackers for the treadmill and exercise bike"
+  },
+  {
+    "publication": "iOSapps.de",
+    "url": "https://iosapps.de/apps/movie-manager/",
+    "image": "iosapps.webp",
+    "icon": true,
+    "de": "Von der DVD bis zum Stream – Movie Manager im Überblick",
+    "en-GB": "From DVDs to streaming – a closer look at Movie Manager"
+  }
+]

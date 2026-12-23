@@ -6,7 +6,9 @@ Die fertige Website liegt in `public/`. Öffne `public/index.html` per Doppelkli
 
 | Was möchtest du ändern? | Datei oder Ordner |
 | --- | --- |
-| Überschriften, Beschreibungen, Navigation, Bildbeschreibungen und Presse | `src/locales/de.json` und `src/locales/en-GB.json` |
+| Überschriften, Beschreibungen, Navigation und Bildbeschreibungen | `src/locales/de.json` und `src/locales/en-GB.json` |
+| Bewertungen aus dem deutschen App Store | `src/reviews.json` |
+| Presseartikel für beide Sprachen | `src/press.json` |
 | App Store, Datenschutz, Support, Kontakt und endgültige Webadresse | `src/links.json` |
 | Grundfarben, Abstände, Schrift, Gerätegrößen und Breakpoints | `public/styles.css` |
 | Screenshotwechsel, mobiles Menü und Bewegung beim Scrollen | `public/app.js` |
@@ -38,7 +40,9 @@ Das ZIP enthält die vier Originalrahmen und die fertig gerahmten WebP-Bilder. Z
 
 Die fertigen Gerätebilder liegen in `public/assets/screens/de/` und `public/assets/screens/en/`. Die Einträge unter `choices` und `alt` in der Sprachdatei steuern Bildauswahl und Bildbeschreibungen. Unter `library.ipad` und `library.iphone` legst du die beiden festen Mediathek-Ansichten fest.
 
-**Presse aktivieren.** Unter `press` sind Einträge für ifun und appgefahren vorbereitet. Trage pro Artikel die tatsächliche Überschrift unter `headline` und die Adresse unter `url` ein. Optional kannst du unter `logo` den relativen Pfad zu einem freigegebenen Logo ergänzen. Nach dem Erzeugen der Seite erscheinen vollständige Einträge oberhalb des Downloadbereichs.
+**Bewertungen manuell aktualisieren.** Öffne den [deutschen App Store](https://apps.apple.com/de/app/movie-manager/id6775879799) und übertrage den angezeigten Durchschnitt (`average`, mit Dezimalpunkt), die Gesamtzahl aller Sternebewertungen (`count`) und den Stand (`asOf`, JJJJ-MM-TT) in `src/reviews.json`. Auch Bewertungen ohne Text zählen mit. Für eine neue Rezension kopierst du unter `reviews` einen Eintrag und änderst den öffentlichen Namen, das Datum, die Sterne (1 bis 5), den deutschen Text und die britische Übersetzung. Markiere Auslassungen mit […]. Die Reihenfolge in der Datei entspricht der Anzeige. Baue beide Startseiten anschließend mit `python3 scripts/build.py` neu. Es gibt keinen automatischen Abruf bei Apple.
+
+**Presseartikel ergänzen.** Kopiere in `src/press.json` einen Eintrag und passe die Quelle (`publication`), den Link (`url`) und die beiden Kartentitel (`de` und `en-GB`) an. Speichere das Social-Vorschaubild des Artikels (`og:image`) in `public/assets/press/` und trage den Dateinamen unter `image` ein. Für quadratische App-Icons setzt du zusätzlich `"icon": true`. Beide Sprachversionen verwenden dieselbe lokale Bilddatei. Die Reihenfolge der Einträge bestimmt die Reihenfolge der Karten vor dem Downloadbereich. Die Beschriftungen stehen unter `press` in den Sprachdateien.
 
 **Deutsch und Englisch (UK).** Die deutsche Startseite liegt in `public/de/index.html`, die englische in `public/en/index.html`. Der normale Build erzeugt beide. Die Datei `public/index.html` öffnet bei deutscher Browsersprache `/de/` und bei allen anderen Sprachen `/en/`. Ohne JavaScript öffnet sich die deutsche Startseite. Direkte Links zu einer Sprachversion haben Vorrang. Beim Veröffentlichen erzeugt GitHub Pages mit `--legacy-redirects` auch Weiterleitungen für die bisherigen Adressen von Impressum, Datenschutz und Pressekit. Mit `--locale de` oder `--locale en-GB` lässt sich auch eine einzelne Startseite neu erzeugen. Das Pressekit und die Rechtstexte sind eigenständige HTML-Dateien im jeweiligen Sprachverzeichnis. Die Flaggen im Footer und im kompakten Menü der Startseite führen direkt zur gewählten Sprachversion.
 

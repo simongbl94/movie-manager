@@ -69,6 +69,37 @@ for (const group of document.querySelectorAll(".switches")) {
 }
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+for (const carousel of document.querySelectorAll(".carousel")) {
+  const track = carousel.querySelector(".carousel-track");
+  const controls = carousel.querySelector(".carousel-controls");
+  const [previous, next] = controls.querySelectorAll("button");
+
+  function updateControls() {
+    const end = track.scrollWidth - track.clientWidth;
+    controls.hidden = end <= 1;
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= end - 1;
+  }
+  function move(direction) {
+    const [first, second] = track.children;
+    if (!second) return;
+    const step = second.offsetLeft - first.offsetLeft;
+    track.scrollBy({left: direction * step, behavior: motion.matches ? "auto" : "smooth"});
+  }
+  previous.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  track.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  track.addEventListener("scroll", updateControls, {passive: true});
+  window.addEventListener("resize", updateControls);
+  updateControls();
+}
+
 const rig = document.querySelector(".hero-rig");
 let pending = false;
 function updateScroll() {

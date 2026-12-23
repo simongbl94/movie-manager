@@ -1,6 +1,7 @@
 """Render localized, standalone HTML using Python 3 and the standard library."""
 import argparse
 import json
+from datetime import date
 from html import escape
 from pathlib import Path
 from string import Template
@@ -93,20 +94,71 @@ def render(locale):
     def link(href, label):
         return f'<a href="{escape(href)}">{escape(label)}</a>'
 
-    def press():
-        cards = []
-        for entry in content["press"]:
-            if entry["headline"] and entry["url"]:
-                logo = ""
-                if entry.get("logo"):
-                    logo_src = entry["logo"]
-                    if root and not logo_src.startswith(("https://", "http://", "/")):
-                        logo_src = root + logo_src
-                    logo = f'<img src="{escape(logo_src)}" alt="">'
-                cards.append(f'<a href="{escape(entry["url"])}">{logo}<span>{escape(entry["publication"])}</span><strong>{escape(entry["headline"])}</strong></a>')
+    def carousel(name, anchor, cards, summary=""):
         if not cards:
             return ""
-        return f'<section class="press wrap"><h2>{escape(content["pressTitle"])}</h2><div>{"".join(cards)}</div></section>'
+        labels = content[name]
+        return (
+            f'<section class="carousel {name} wrap" id="{anchor}" aria-labelledby="{name}-title">'
+            f'<div><h2 id="{name}-title">{escape(labels["title"])}</h2>{summary}</div>'
+            f'<div class="carousel-track" id="{name}-track" role="group" aria-labelledby="{name}-title" tabindex="0">'
+            f'{"".join(cards)}</div>'
+            '<div class="carousel-controls" hidden>'
+            f'<button type="button" aria-controls="{name}-track" aria-label="{escape(labels["previous"])}">{icon("chevron-left")}</button>'
+            f'<button type="button" aria-controls="{name}-track" aria-label="{escape(labels["next"])}">{icon("chevron-right")}</button>'
+            '</div></section>'
+        )
+
+    def reviews():
+        data = read_json(SOURCE / "reviews.json")
+        labels = content["reviews"]
+
+        def display_date(value):
+            day = date.fromisoformat(value)
+            label = day.strftime("%d/%m/%Y" if english else "%d.%m.%Y")
+            return f'<time datetime="{day.isoformat()}">{label}</time>'
+
+        average = f'{data["average"]:.1f}'
+        if not english:
+            average = average.replace(".", ",")
+        out_of = escape(labels["outOf"])
+        summary = (
+            f'<a class="review-summary" href="{escape(data["url"])}" hreflang="de" target="_blank" rel="noopener noreferrer">'
+            f'<strong>{average} {out_of}</strong>'
+            f'<span>{data["count"]} {escape(labels["ratings"])} {icon("arrow-up-right")}</span></a>'
+            f'<p class="review-date">{escape(labels["asOf"])} {display_date(data["asOf"])}</p>'
+        )
+        cards = []
+        for review in data["reviews"]:
+            stars = review["stars"]
+            if not isinstance(stars, int) or not 1 <= stars <= 5:
+                raise ValueError("Invalid App Store rating")
+            text = review[locale]
+            cards.append(
+                '<article class="review-card">'
+                f'<div class="review-meta"><span class="stars" role="img" aria-label="{stars} {out_of}">'
+                f'{"★" * stars}<span>{"★" * (5 - stars)}</span></span>{display_date(review["date"])}</div>'
+                f'<h3>{escape(text["title"])}</h3><p>{escape(text["text"])}</p>'
+                f'<span class="review-author">{escape(review["author"])}</span></article>'
+            )
+        return carousel("reviews", "bewertungen", cards, summary)
+
+    def press():
+        labels = content["press"]
+        cards = []
+        for entry in read_json(SOURCE / "press.json"):
+            image = Path("assets/press") / entry["image"]
+            if not (PUBLIC / image).is_file():
+                raise FileNotFoundError(image)
+            art_class = "press-art press-icon" if entry.get("icon") else "press-art"
+            cards.append(
+                f'<a class="press-card" href="{escape(entry["url"])}" hreflang="de" target="_blank" rel="noopener noreferrer">'
+                f'<div class="{art_class}"><img src="{root}{escape(image.as_posix())}" alt="" loading="lazy" decoding="async"></div>'
+                f'<span class="press-source">{escape(entry["publication"])}</span>'
+                f'<h3>{escape(entry[locale])}</h3>'
+                f'<span class="press-read">{escape(labels["read"])}{icon("arrow-up-right")}</span></a>'
+            )
+        return carousel("press", "presse", cards)
 
     f = content["footer"]
     hero = content["hero"]
@@ -164,7 +216,8 @@ def render(locale):
         lookImages="".join(device(name) for name in content["look"]["images"]),
         discoverCopy=copy(content["discover"]),
         featureHead=head(content["features"]),features="".join(features),deviceCopy=copy(content["devices"]),
-        lookTitle=escape(content["look"]["title"]),lookBody=escape(content["look"]["body"]),press=press(),
+        lookTitle=escape(content["look"]["title"]),lookBody=escape(content["look"]["body"]),
+        reviews=reviews(),press=press(),
         closingTitle=escape(content["download"]["title"]),closingBody=escape(content["download"]["body"]),
         footerLinks="".join(link(href,f[key]) for key,href in urls),
         credit=f["credit"],providers=f["providers"],rights=f["rights"])
