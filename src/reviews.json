@@ -77,19 +77,6 @@
         "title": "Great app for film fans",
         "text": "The app works perfectly. I was able to digitise my entire collection, from DVDs and Blu-rays to films I’d bought digitally. […]"
       }
-    },
-    {
-      "author": "Schnappadullich",
-      "date": "2026-07-02",
-      "stars": 4,
-      "de": {
-        "title": "Mediathek einfach zu füllen aber ungünstig zu verwalten",
-        "text": "[…] Es lassen sich nicht einzelne Staffeln mit einem Rutsch abhaken, sondern nur die komplette Serie. […]"
-      },
-      "en-GB": {
-        "title": "Easy to add to the library, awkward to manage",
-        "text": "[…] You can’t mark individual seasons as watched in one go, only the entire series. […]"
-      }
     }
   ]
 }
